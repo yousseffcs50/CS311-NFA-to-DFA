@@ -1,0 +1,53 @@
+﻿CS311 Phase 2: NFA to DFA Subset-Construction Visualizer
+========================================================
+
+=== Original NFA Definition ===
+States (Q)         : q0, q1, q2
+Alphabet (Sigma)   : 0, 1
+Start State (q0)   : q0
+Accept States (F)  : {q2}
+Transitions (delta):
+  delta(q0, 0) -> {q0, q1}
+  delta(q0, 1) -> {}
+  delta(q1, 0) -> {}
+  delta(q1, 1) -> {q2}
+  delta(q2, 0) -> {}
+  delta(q2, 1) -> {}
+
+=== Subset Construction Steps ===
+Initial DFA state-set from NFA start state: {q0}
+Step 1: From {q0} on symbol '0' -> reached NFA states {q0, q1} [NEW DFA state-set created]
+Step 2: From {q0} on symbol '1' -> reached NFA states {} [NEW DFA state-set created | dead/empty state]
+Step 3: From {q0, q1} on symbol '0' -> reached NFA states {q0, q1} [ALREADY CREATED]
+Step 4: From {q0, q1} on symbol '1' -> reached NFA states {q2} [NEW DFA state-set created | accepting]
+Step 5: From {} on symbol '0' -> reached NFA states {} [ALREADY CREATED]
+Step 6: From {} on symbol '1' -> reached NFA states {} [ALREADY CREATED]
+Step 7: From {q2} on symbol '0' -> reached NFA states {} [ALREADY CREATED]
+Step 8: From {q2} on symbol '1' -> reached NFA states {} [ALREADY CREATED]
+
+=== Resulting DFA Summary ===
+DFA States      : {q0}, {q0, q1}, {}, {q2}
+Start State     : {q0}
+Accepting States: {q2}
+
+=== DFA Transition Table ===
+DFA State   | 0          | 1     
+---------------------------------
+-> {q0}     | {q0, q1}   | {}    
+{q0, q1}    | {q0, q1}   | {q2}  
+{}          | {}         | {}    
+* {q2}      | {}         | {}    
+
+Legend: '->' = Start state, '*' = Accepting state, '{}' = Dead (empty) state
+
+=== Testing Strings on the Resulting DFA ===
+Input '': REJECTED (ended at {q0}; path: {q0})
+Input '0': REJECTED (ended at {q0, q1}; path: {q0} --(0)--> {q0, q1})
+Input '1': REJECTED (ended at {}; path: {q0} --(1)--> {})
+Input '01': ACCEPTED (ended at {q2}; path: {q0} --(0)--> {q0, q1} --(1)--> {q2})
+Input '001': ACCEPTED (ended at {q2}; path: {q0} --(0)--> {q0, q1} --(0)--> {q0, q1} --(1)--> {q2})
+Input '0001': ACCEPTED (ended at {q2}; path: {q0} --(0)--> {q0, q1} --(0)--> {q0, q1} --(0)--> {q0, q1} --(1)--> {q2})
+Input '010': REJECTED (ended at {}; path: {q0} --(0)--> {q0, q1} --(1)--> {q2} --(0)--> {})
+Input '011': REJECTED (ended at {}; path: {q0} --(0)--> {q0, q1} --(1)--> {q2} --(1)--> {})
+Input '101': REJECTED (ended at {}; path: {q0} --(1)--> {} --(0)--> {} --(1)--> {})
+Input '02': Rejected: invalid symbol '2' not in alphabet ['0', '1'].

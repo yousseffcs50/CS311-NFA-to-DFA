@@ -1,0 +1,26 @@
+Research Paper Reference
+========================
+
+Title:
+Nondeterministic to Deterministic Finite-State Machine Visualization: Implementation and Evaluation
+
+Authors:
+Marco T. Morazan and Tijana Minic
+
+Venue:
+ACM ITiCSE 2024 (Proceedings of the 2024 on Innovation and Technology in Computer Science Education)
+
+Pages:
+262-268
+
+DOI:
+https://doi.org/10.1145/3649217.3653641
+
+Summary of Paper Context:
+- The paper presents an interactive visualization tool integrated into the FSM programming language to help students understand how a Nondeterministic Finite Automaton (NFA) is transformed into a Deterministic Finite Automaton (DFA).
+- It highlights how NFA states and transitions contribute to forming DFA states during conversion.
+- The paper reports positive feedback from a focus group evaluating the educational tool.
+
+Important Note on Scope:
+- The paper does NOT introduce a new NFA-to-DFA conversion algorithm; it visualizes the standard subset-construction algorithm for teaching purposes.
+- Our Python project is a simplified educational implementation of standard subset construction with step-by-step command-line visualization inspired by the paper's educational goal. It is NOT the original FSM software tool described in the paper.
